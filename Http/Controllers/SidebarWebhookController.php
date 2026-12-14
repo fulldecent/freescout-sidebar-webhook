@@ -105,6 +105,9 @@ class SidebarWebhookController extends Controller
                     (int) $conversation->number,
                     (int) $mailbox->id,
                     empty($secret) ? '' : $secret,
+                    // The agent whose browser asked for the panel.
+                    (int) $user->id,
+                    (string) $user->email,
                 );
 
                 try {

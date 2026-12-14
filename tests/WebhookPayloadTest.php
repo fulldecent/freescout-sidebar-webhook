@@ -22,6 +22,8 @@ final class WebhookPayloadTest extends TestCase
             78,
             1,
             '0C7DA918-E72C-47B2-923B-0C5BB6A6104E',
+            7,
+            'agent@example.com',
         );
 
         self::assertSame(
@@ -36,6 +38,8 @@ final class WebhookPayloadTest extends TestCase
                 'conversationNumber',
                 'mailboxId',
                 'secret',
+                'agentId',
+                'agentEmail',
             ],
             array_keys($payload),
         );
@@ -48,6 +52,18 @@ final class WebhookPayloadTest extends TestCase
         self::assertSame(78, $payload['conversationNumber']);
         self::assertSame(1, $payload['mailboxId']);
         self::assertSame('0C7DA918-E72C-47B2-923B-0C5BB6A6104E', $payload['secret']);
+        self::assertSame(7, $payload['agentId']);
+        self::assertSame('agent@example.com', $payload['agentEmail']);
+    }
+
+    public function testSendsNoAgentWhenNoUserIsGiven(): void
+    {
+        $payload = WebhookPayload::make(1, 'a@example.com', [], [], 'Subject', 'Email', 2, 3, 4, '');
+
+        self::assertArrayHasKey('agentId', $payload);
+        self::assertNull($payload['agentId']);
+        self::assertSame('', $payload['agentEmail']);
+        self::assertSame('null', json_encode($payload['agentId']));
     }
 
     public function testKeepsAnEmptySecret(): void
