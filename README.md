@@ -70,11 +70,15 @@ Your webhook server receives a POST request with this kind of JSON body:
     }
   ],
   "mailboxId": 1,
-  "secret": "0C7DA918-E72C-47B2-923B-0C5BB6A6104E"
+  "secret": "0C7DA918-E72C-47B2-923B-0C5BB6A6104E",
+  "agentId": 7,
+  "agentEmail": "agent@example.com"
 }
 ```
 
 The field list is built by [WebhookPayload.php](WebhookPayload.php). An empty secret is sent as `""`.
+
+`agentId` and `agentEmail` identify the signed-in FreeScout user whose browser is loading the conversation. They are `null` and `""` when no user is available. Your webhook server can use them to tailor the panel per agent, for example to hide admin links from some agents.
 
 Your webhook server shall respond with content to be injected into the sidebar. The document should be a complete, well-formed HTML document like so:
 
