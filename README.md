@@ -101,6 +101,10 @@ You can optionally set a title in the document and it will be used as the panel 
 
 Setting CORS headers is not required, as the document is requested by the FreeScout server (not by the user's browser).
 
+## Phones and narrow screens
+
+At 1100px wide and below, FreeScout collapses the sidebar blocks under the customer. Open the panel from the gear next to the customer's name, the same way as Previous Conversations. Set **Gear menu label** in the mailbox's Sidebar Webhook settings to name that menu item. When it is empty, the item shows your panel title, or "Sidebar Webhook" when the document has no title.
+
 ## Scripts
 
 FreeScout allows a script in the sidebar only when that script carries the nonce from the conversation page. This module reads that nonce from the page and sets it on each `<script>` while inserting the HTML. The webhook does not receive the nonce. `Helper::cspNonce()` during the sidebar Ajax request is a different value and does not match the page.

@@ -29,6 +29,18 @@
         </div>
     </div>
 
+    <div class="form-group">
+        <label class="col-sm-2 control-label">{{ __('Gear menu label') }}</label>
+
+        <div class="col-sm-6">
+            <input type="text" class="form-control input-sized-lg" name="settings[sidebarwebhook.menu_label]" value="{{ $settings['sidebarwebhook.menu_label'] ?? '' }}" maxlength="100">
+
+            <p class="form-help">
+                {{ __('On phones and narrow screens the panel opens from the gear next to the customer\'s name. Leave empty to use the panel title from your webhook, or "Sidebar Webhook".') }}
+            </p>
+        </div>
+    </div>
+
     <div class="form-group margin-top margin-bottom">
         <div class="col-sm-6 col-sm-offset-2">
             <button type="submit" class="btn btn-primary">
