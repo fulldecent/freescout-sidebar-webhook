@@ -103,7 +103,7 @@ Setting CORS headers is not required, as the document is requested by the FreeSc
 
 ## Phones and narrow screens
 
-At 1100px wide and below, FreeScout collapses the sidebar blocks under the customer. Open the panel from the gear next to the customer's name, the same way as Previous Conversations. The menu item shows your panel title, or "Sidebar Webhook" when the document has no title.
+At 1100px wide and below, FreeScout collapses the sidebar blocks under the customer. Open the panel from the gear next to the customer's name, the same way as Previous Conversations. Set **Gear menu label** in the mailbox's Sidebar Webhook settings to name that menu item. When it is empty, the item shows your panel title, or "Sidebar Webhook" when the document has no title.
 
 ## Scripts
 

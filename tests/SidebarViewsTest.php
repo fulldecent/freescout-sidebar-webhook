@@ -28,11 +28,42 @@ final class SidebarViewsTest extends TestCase
 
     public function testGearMenuItemOpensThePanelOnNarrowScreens(): void
     {
-        $menu = self::view('customer_menu');
+        $items = self::menuItems();
 
-        self::assertMatchesRegularExpression('/<li [^>]*class="col3-hidden"/', $menu);
-        self::assertStringContainsString('data-toggle="collapse" href=".collapse-swh"', $menu);
-        self::assertStringContainsString('class="swh-menu-title"', $menu);
+        self::assertCount(2, $items);
+        foreach ($items as $item) {
+            self::assertStringStartsWith('<li role="presentation" class="col3-hidden">', $item);
+            self::assertStringContainsString('data-toggle="collapse" href=".collapse-swh"', $item);
+        }
+    }
+
+    public function testConfiguredMenuLabelIsEscapedAndKeptOverTheWebhookTitle(): void
+    {
+        [$configured, $default] = self::menuItems();
+
+        self::assertStringContainsString('{{ $label }}', $configured);
+        self::assertStringNotContainsString('swh-menu-title', $configured);
+        self::assertStringContainsString('class="swh-menu-title"', $default);
+    }
+
+    public function testSettingsFormPostsTheMenuLabelTheControllerSaves(): void
+    {
+        $form = (string) file_get_contents(dirname(__DIR__) . '/Resources/views/settings.blade.php');
+        $controller = (string) file_get_contents(dirname(__DIR__) . '/Http/Controllers/SidebarWebhookController.php');
+
+        self::assertStringContainsString('name="settings[sidebarwebhook.menu_label]"', $form);
+        self::assertStringContainsString("\$settings['sidebarwebhook.menu_label']", $controller);
+        self::assertStringContainsString("\\Option::set('sidebarwebhook.menu_label'", $controller);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function menuItems(): array
+    {
+        preg_match_all('/<li .*<\/li>/', self::view('customer_menu'), $matches);
+
+        return $matches[0];
     }
 
     public function testMobileHeaderHasATitleBeforeTheWebhookAnswers(): void
