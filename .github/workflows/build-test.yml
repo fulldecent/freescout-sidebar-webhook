@@ -1,19 +1,19 @@
 # Build and test
 #
-# Install, test on PHP 8.4 and PHP 8.5, pack, and SLSA attest the module.
+# Install, test on PHP 8.4, PHP 8.5, and PHP 8.6, pack, and SLSA attest the module.
 #
 # This workflow produces the following things which release.yml consumes:
 #   1. $.jobs.build-test (this exact job ID)
 #   2. The artifact named "build"
 #
 # shivammathur/setup-php is not a GitHub-supported Action. It is how CI installs
-# PHP 8.4 and PHP 8.5. Ubuntu's php package does not read .php-version.
+# PHP 8.4, PHP 8.5, and PHP 8.6. Ubuntu's php package does not read .php-version.
 # https://github.com/shivammathur/setup-php
 #
 # .php-version is 8.5, the local development version. The matrix also installs
-# 8.4 because FreeScout on the production host runs PHP 8.4. composer.json
-# requires php >=8.4, and config.platform.php is 8.4.99 so the lock file
-# installs on both.
+# 8.4 because FreeScout on the production host runs PHP 8.4, and 8.6 as the
+# current PHP release. composer.json requires php >=8.4, and config.platform.php
+# is 8.4.99 so the lock file installs on all three.
 #
 # The zip is SidebarWebhook.zip, not the Composer archive name. FreeScout
 # extracts the zip into Modules/ and requires that root folder name.
@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ["8.4", "8.5"]
+        php: ["8.4", "8.5", "8.6"]
     steps:
       - name: Check out this commit
         uses: actions/checkout@v7

@@ -121,9 +121,9 @@ Attributes such as `onclick` stay blocked. A script from the webhook runs in the
 
 ## PHP versions
 
-This module is tested on PHP 8.4 and PHP 8.5. [composer.json](composer.json) requires `php: >=8.4`. Older PHP is unsupported.
+This module is tested on PHP 8.4, PHP 8.5, and PHP 8.6. [composer.json](composer.json) requires `php: >=8.4`. Older PHP is unsupported.
 
-[.php-version](.php-version) is `8.5`. That is the PHP you should use locally. Continuous integration installs that version and also installs PHP 8.4, then runs the same checks on each. [shivammathur/setup-php](https://github.com/shivammathur/setup-php) installs those versions. A distribution package named `php` that ignores `.php-version` is the wrong PHP for local work.
+[.php-version](.php-version) is `8.5`. That is the PHP you should use locally. Continuous integration installs that version and also installs PHP 8.4 and PHP 8.6, then runs the same checks on each. [shivammathur/setup-php](https://github.com/shivammathur/setup-php) installs those versions. A distribution package named `php` that ignores `.php-version` is the wrong PHP for local work.
 
 `config.platform.php` is `8.4.99`, so `composer update` locks dependencies that still install on PHP 8.4. The production FreeScout host this module ships to runs PHP 8.4.
 
@@ -182,7 +182,7 @@ The [release workflow](.github/workflows/release.yml) uses Release Please's `sim
 
 A commit on `main` whose message starts with `fix:` opens or updates a release pull request that bumps the patch version. `feat:` bumps the minor version. `BREAKING CHANGE:` bumps the major version. One release pull request collects every such commit since the last `v` tag. A commit with any other prefix, including `chore:` and `docs:`, does not open that pull request. Merging the release pull request is the release. Release Please writes [CHANGELOG.md](CHANGELOG.md) in that pull request and does not create the tag. The publish job creates the tag.
 
-[Build and test](.github/workflows/build-test.yml) runs the checks on PHP 8.4 and PHP 8.5, packs `SidebarWebhook.zip` and `version.txt`, then attests and uploads them. The release includes those two files and `release.sigstore.jsonl`. The zip filename has no version in it. The version is the tag, and the attestation records that version without a leading `v`.
+[Build and test](.github/workflows/build-test.yml) runs the checks on PHP 8.4, PHP 8.5, and PHP 8.6, packs `SidebarWebhook.zip` and `version.txt`, then attests and uploads them. The release includes those two files and `release.sigstore.jsonl`. The zip filename has no version in it. The version is the tag, and the attestation records that version without a leading `v`.
 
 FreeScout downloads `SidebarWebhook.zip` and `version.txt` from the latest GitHub release. The zip's root folder is `SidebarWebhook/`. This is not a Packagist package.
 
@@ -196,7 +196,7 @@ Tags before 3.3.0 have no `v` prefix. `v3.2.2` points at the same commit as `3.2
 The project administrator completes these maintenance tasks each month. If they are 3+ months late, please remind them or send your own issue or pull request.
 
 1. Identify external Actions in [.github/workflows](.github/workflows) and look for available new versions. Review and update them if it is safe. GitHub-supported Actions (under the actions/ organization) may require only cursory review. [shivammathur/setup-php](https://github.com/shivammathur/setup-php) and [googleapis/release-please-action](https://github.com/googleapis/release-please-action) are not in that organization, so read their changelogs.
-1. Review PHP 8.4 and PHP 8.5 in [.github/workflows/build-test.yml](.github/workflows/build-test.yml), the version in [.php-version](.php-version), and the `php` constraint in [composer.json](composer.json). Update the PHP versions section when that set changes. `8.4` means the newest PHP 8.4 patch, and `8.5` means the newest PHP 8.5 patch.
+1. Review PHP 8.4, PHP 8.5, and PHP 8.6 in [.github/workflows/build-test.yml](.github/workflows/build-test.yml), the version in [.php-version](.php-version), and the `php` constraint in [composer.json](composer.json). Update the PHP versions section when that set changes. `8.4` means the newest PHP 8.4 patch, `8.5` means the newest PHP 8.5 patch, and `8.6` means the newest PHP 8.6 patch.
 1. Review direct dependencies with `composer outdated --direct`.
 
 ## Project scope
@@ -218,7 +218,7 @@ If something is not working, please try these steps so we can see what is wrong.
 1. Try to disable and re-enable Sidebar Webhook from your modules page.
 1. To confirm the module file is actually activated and readable you might add a line like this above the `private const MODULE_NAME` line. The code to add is `file_put_contents("/tmp/sidebartmp", "is running");`. Then load a conversation and see if that file is created.
 1. Next check the system logs. Warnings, errors, or notices may show where the problem is coming from.
-1. Check your PHP version. This module supports PHP 8.4 and PHP 8.5.
+1. Check your PHP version. This module supports PHP 8.4, PHP 8.5, and PHP 8.6.
 
 After you have checked all these things, please create an issue and detail how you tried each of these steps.
 
