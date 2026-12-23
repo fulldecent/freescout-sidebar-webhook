@@ -14,8 +14,9 @@
 # 8.4 because FreeScout on the production host runs PHP 8.4. composer.json
 # requires php >=8.4, and config.platform.php is 8.4.99 so the lock file
 # installs on both. PHP 8.6 runs in a separate job. PHP-CS-Fixer 3.95 supports
-# syntax only through PHP 8.5, so that job may fail. continue-on-error keeps
-# the workflow green while the PHP 8.6 result stays visible.
+# syntax only through PHP 8.5, so that check may fail. The job still runs
+# PHPUnit, then fails if the check failed. continue-on-error keeps the
+# workflow green while the PHP 8.6 result stays visible.
 #
 # The zip is SidebarWebhook.zip, not the Composer archive name. FreeScout
 # extracts the zip into Modules/ and requires that root folder name.
@@ -95,10 +96,16 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Check PHP
+        id: check
+        continue-on-error: true
         run: composer check
 
       - name: Test
         run: composer test
+
+      - name: Fail if PHP check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1
 
   build-test:
     name: Build and test
