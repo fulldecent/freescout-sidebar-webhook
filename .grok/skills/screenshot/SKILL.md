@@ -39,14 +39,20 @@ Demo panel HTML:
 </html>
 ```
 
-Take `sidebar-with-title.png` with that title. Take `sidebar-without-title.png` from the same page after the webhook returns the same body and no `<title>`.
+Take `sidebar-with-title.png` with that title. For `sidebar-without-title.png`, reload the conversation after the webhook returns the same body and no `<title>`. A refresh keeps an existing heading, so a second shot on the same page can still show `Test panel`. If you stay on the page, clear `#swh-title` and `#swh-title-mobile`, then add `hide` to the title `.panel-heading`.
 
-A real webhook is optional. Point the mailbox Sidebar Webhook URL at any local server that accepts the module POST and returns that HTML. If the panel shows an error, load the conversation, then set `#swh-content` in the browser to the demo HTML and show `#swh-title` when the shot needs a title.
+A real webhook is optional. Point the mailbox Sidebar Webhook URL at any local server that accepts the module POST and returns that HTML. If the panel shows an error, wait until the request finishes, then in the browser:
+
+1. Hide `#swh-loader`.
+2. Put the demo HTML in `#swh-content` and remove `hide` from `#swh-content`.
+3. For the titled shot, set `#swh-title` and `#swh-title-mobile` to `Test panel` and remove `hide` from the title `.panel-heading`.
+4. For the untitled shot, leave the heading hidden.
 
 ## Capture
 
 1. Open the conversation at 1156×870 and wait until the kitten image has loaded.
 2. Save the viewport, not a full-page scroll, over the two README files.
 3. Confirm each file is 1156×870 and that the with-title shot shows `Test panel`.
+4. Reload the conversation before the untitled shot, and confirm `Test panel` is gone.
 
 Crop only if the browser chrome leaked into the file. Do not change the CSS viewport to match an old pixel crop.
