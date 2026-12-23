@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.8.0](https://github.com/fulldecent/freescout-sidebar-webhook/compare/v3.7.0...v3.8.0) (2026-12-23)
+
+
+### Features
+
+* send the current agent in the webhook payload ([0107267](https://github.com/fulldecent/freescout-sidebar-webhook/commit/01072671aa3f6eb83bf1b0e5db5a800e7c3e2d99))
+* send the current agent in the webhook payload ([d15f6fd](https://github.com/fulldecent/freescout-sidebar-webhook/commit/d15f6fd46a8d102b8cb195507cd7246c26de2b12))
+
 ## [3.7.0](https://github.com/fulldecent/freescout-sidebar-webhook/compare/v3.6.1...v3.7.0) (2026-11-25)
 
 
