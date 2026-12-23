@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.9.0](https://github.com/fulldecent/freescout-sidebar-webhook/compare/v3.8.0...v3.9.0) (2026-12-23)
+
+
+### Features
+
+* Add php 8.6 ([e75650c](https://github.com/fulldecent/freescout-sidebar-webhook/commit/e75650ceea35ab6e155edc1aa212e76c91e9b2cc))
+* Add php 8.6 ([b4db81e](https://github.com/fulldecent/freescout-sidebar-webhook/commit/b4db81e99290aee6f4cbca9066ea3d0fec8933b8))
+
+
+### Bug Fixes
+
+* open the sidebar panel from the customer menu on phones ([99783b6](https://github.com/fulldecent/freescout-sidebar-webhook/commit/99783b6cd2b85fa031f8bfc432e52c76b0e5bdad))
+
 ## [3.8.0](https://github.com/fulldecent/freescout-sidebar-webhook/compare/v3.7.0...v3.8.0) (2026-12-23)
 
 
