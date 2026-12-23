@@ -119,8 +119,35 @@ function swh_insert_html(html) {
 function swh_set_title(title) {
   $("#swh-title").text(title);
   $("#swh-title-mobile").text(title);
+  $(".swh-menu-title").text(title);
   if (title) {
     $("#swh-title").closest(".panel-heading").removeClass("hide");
+  }
+}
+
+// On wide screens FreeScout stretches the conversation to the sidebar height with
+// adjustCustomerSidebarHeight() (main.js). 1.8.255 also calls it on resize, but only
+// when there are more than two sidebar blocks, and older versions call it only at
+// page load. Call it whenever this panel changes size, for example after the webhook
+// HTML arrives or a section inside it is expanded. It only raises a min-height, so
+// extra calls next to FreeScout's own are harmless.
+function swh_adjust_sidebar_height() {
+  if (
+    typeof adjustCustomerSidebarHeight === "function" &&
+    $("#conv-layout-customer").length &&
+    $(window).outerWidth() >= 1100
+  ) {
+    adjustCustomerSidebarHeight();
+  }
+}
+
+function swh_watch_sidebar_height() {
+  if (typeof ResizeObserver === "undefined") {
+    return;
+  }
+  var block = $("#swh-content").closest(".conv-sidebar-block")[0];
+  if (block) {
+    new ResizeObserver(swh_adjust_sidebar_height).observe(block);
   }
 }
 
@@ -171,6 +198,7 @@ function swh_load_content() {
 
         finished();
         $("#swh-content").removeClass("hide");
+        swh_adjust_sidebar_height();
       } else {
         finished();
         showAjaxError(response);
@@ -195,6 +223,7 @@ $(document).ready(function () {
     return;
   }
 
+  swh_watch_sidebar_height();
   swh_load_content();
 
   $(".swh-refresh").click(function (e) {

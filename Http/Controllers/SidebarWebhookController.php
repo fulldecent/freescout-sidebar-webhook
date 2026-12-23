@@ -23,6 +23,7 @@ class SidebarWebhookController extends Controller
             'settings' => [
                 'sidebarwebhook.url' => \Option::get('sidebarwebhook.url')[(string)$id] ?? '',
                 'sidebarwebhook.secret' => \Option::get('sidebarwebhook.secret')[(string)$id] ?? '',
+                'sidebarwebhook.menu_label' => \Option::get('sidebarwebhook.menu_label')[(string)$id] ?? '',
             ],
             'mailbox' => $mailbox
         ]);
@@ -36,12 +37,15 @@ class SidebarWebhookController extends Controller
 
         $urls = \Option::get('sidebarwebhook.url') ?: [];
         $secrets = \Option::get('sidebarwebhook.secret') ?: [];
+        $menuLabels = \Option::get('sidebarwebhook.menu_label') ?: [];
 
         $urls[(string)$id] = $settings['sidebarwebhook.url'] ?? '';
         $secrets[(string)$id] = $settings['sidebarwebhook.secret'] ?? '';
+        $menuLabels[(string)$id] = mb_substr(trim((string)($settings['sidebarwebhook.menu_label'] ?? '')), 0, 100);
 
         \Option::set('sidebarwebhook.url', $urls);
         \Option::set('sidebarwebhook.secret', $secrets);
+        \Option::set('sidebarwebhook.menu_label', $menuLabels);
 
         \Session::flash('flash_success_floating', __('Settings updated'));
 

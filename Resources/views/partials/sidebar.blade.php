@@ -11,7 +11,7 @@
             </div>
             <div class="collapse-swh panel-collapse collapse in">
                 <div class="panel-body">
-                    <div class="sidebar-block-header2"><strong id="swh-title-mobile"></strong> (<a data-toggle="collapse" href=".collapse-swh">{{ __('close') }}</a>)</div>
+                    <div class="sidebar-block-header2"><strong id="swh-title-mobile">{{ __('Sidebar Webhook') }}</strong> (<a data-toggle="collapse" href=".collapse-swh">{{ __('close') }}</a>)</div>
                     <div class="hide" id="swh-content"></div>
                     <div id="swh-loader">
                         <img src="{{ asset('img/loader-tiny.gif') }}" />

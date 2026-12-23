@@ -62,5 +62,18 @@ class SidebarWebhookServiceProvider extends ServiceProvider
                 echo \View::make(self::MODULE_NAME . '::partials/sidebar', [])->render();
             }
         }, -1, 3);
+
+        // At 1100px and below FreeScout hides collapsible sidebar blocks and opens them
+        // from the customer gear menu, as it does for Previous Conversations.
+        \Eventy::addAction('conversation.customer.menu', function ($customer, $conversation) {
+            $mailboxId = (string)$conversation->mailbox_id;
+            $url = \Option::get('sidebarwebhook.url')[$mailboxId] ?? '';
+
+            if ($url != '') {
+                echo \View::make(self::MODULE_NAME . '::partials/customer_menu', [
+                    'label' => \Option::get('sidebarwebhook.menu_label')[$mailboxId] ?? '',
+                ])->render();
+            }
+        }, 20, 2);
     }
 }
